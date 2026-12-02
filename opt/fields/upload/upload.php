@@ -42,7 +42,7 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
 
         echo '<div class="csf--preview'. esc_attr( $preview_hidden ) .'">';
         echo '<div class="csf-image-preview"'. $preview_style .'>';
-        echo '<i class="csf--remove fas fa-times"></i><span><img src="'. esc_url( $preview_src ) .'" class="csf--src" /></span>';
+        echo '<i class="csf--remove fas fa-times"></i><span><img src="'. esc_url( $preview_src ) .'" class="csf--src" loading="lazy" decoding="async" /></span>';
         echo '</div>';
         echo '</div>';
 
