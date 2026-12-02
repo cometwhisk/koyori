@@ -11,10 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
         if ( is_user_logged_in() ) { // 已登录
             global $current_user;
             wp_get_current_user();
+            $mo_ava = iro_opt('personal_avatar') ? iro_opt('personal_avatar') : get_avatar_url($current_user->ID, 64);
                 ?>
 
                 <div class="mo-avatar">
-                    <img alt="avatar" src="<?php echo get_avatar_url( $current_user->ID, 64 ); ?>">
+                    <img alt="avatar" src="<?php echo esc_url($mo_ava); ?>">
                 </div>
 
                 <div class="mo-user-menu">
