@@ -582,6 +582,7 @@ if ( ! class_exists( 'Sakurairo_CSF' ) ) {
       wp_enqueue_script( 'csf-plugins', self::include_plugin_url( 'assets/js/plugins'. $min .'.js' ), array(), self::$version, true );
       wp_enqueue_script( 'koyori-admin-errors', self::include_plugin_url( 'assets/js/admin-errors.js' ), array(), filemtime( self::$dir .'/assets/js/admin-errors.js' ), true );
       wp_enqueue_script( 'sakurairo_csf', self::include_plugin_url( 'assets/js/main'. $min .'.js' ), array( 'csf-plugins', 'koyori-admin-errors' ), self::$version .'-koyori-admin-errors-1', true );
+      wp_enqueue_script( 'koyori-admin-preview-lazy', self::include_plugin_url( 'assets/js/admin-preview-lazy.js' ), array( 'sakurairo_csf' ), filemtime( self::$dir .'/assets/js/admin-preview-lazy.js' ), true );
 
       // Main variables
       wp_localize_script( 'sakurairo_csf', 'csf_vars', array(
