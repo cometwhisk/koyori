@@ -153,6 +153,9 @@ get_header();
     background: var(--nikki-card-strong);
 }
 .nikki-stat > div { text-align: center; }
+@media (min-width: 761px) {
+    .nikki-stat > div { flex: 0 0 96px; }
+}
 .nikki-stat i {
     flex: 0 0 35px;
     color: var(--theme-skin-matching);
