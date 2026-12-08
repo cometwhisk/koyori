@@ -60,20 +60,6 @@ body.dark .ins-section .ins-section-header {
   background-color: var(--dark-bg-primary) !important;
 }
 
-body.dark .search-form--modal::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: rgba(10, 12, 16, 0.48);
-}
-
-body.dark .search-form--modal .search-form__inner,
-body.dark .search-form--modal .search_close {
-  z-index: 1;
-}
-
 body.dark .search_close:after,
 body.dark .search_close:before {
   background-color: var(--dark-text-primary);
