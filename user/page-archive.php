@@ -104,7 +104,7 @@ get_header();
     }
     .timeline-year-count {
         font-size: 1rem;
-        color: #888;
+        color: #666;
         font-weight: 400;
         margin-left: 0.5rem;
     }
@@ -122,8 +122,8 @@ get_header();
         width: 2.3rem;
         height: 2.3rem;
         border-radius: 50%;
-        background: #eaeaea;
-        color: #bbb;
+        background: #f2f2f2;
+        color: #555;
         font-size: 1rem;
         display: flex;
         align-items: center;
@@ -135,10 +135,10 @@ get_header();
                     filter 0.35s cubic-bezier(.4,2,.6,1),
                     opacity 0.35s cubic-bezier(.4,2,.6,1),
                     border-color 0.35s cubic-bezier(.4,2,.6,1);
-        border: 1.5px solid #e0e0e0;
+        border: 1.5px solid #d5d5d5;
         box-shadow: none;
         user-select: none;
-        opacity: 0.7;
+        opacity: 1;
         filter: brightness(1);
         will-change: background, color, box-shadow, filter, opacity, border;
     }
@@ -539,10 +539,10 @@ get_header();
     /* 深色模式 - 默认状态 */
     body.dark .timeline-year-calendar-month {
         background: rgba(255,255,255,0.08);
-        color: #aaa;
+        color: #c2c2c2;
         border: 1.5px solid #333;
         box-shadow: none;
-        opacity: 0.8;
+        opacity: 1;
         filter: brightness(1.05);
     }
 
