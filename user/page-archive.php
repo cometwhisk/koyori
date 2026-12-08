@@ -108,6 +108,9 @@ get_header();
         font-weight: 400;
         margin-left: 0.5rem;
     }
+    body.dark .timeline-year-count {
+        color: #aaa;
+    }
     .timeline-year-calendar {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -549,7 +552,7 @@ get_header();
     /* 深色模式 - 激活状态 */
     body.dark .timeline-year-calendar-month.active {
         background: var(--theme-skin-matching, #fff);
-        color: #222;
+        color: #fff;
         box-shadow: 0 2px 20px -10px var(--theme-skin-matching, #fff);
         opacity: 1;
         filter: brightness(1.12) drop-shadow(0 2px 6px rgba(255,255,255,0.05));
