@@ -182,7 +182,17 @@ body.dark .entry-content li a:hover {
 
 body.dark .entry-content > ul,
 body.dark .entry-content > ol {
-  border-color: rgba(255, 255, 255, .28);
+  border-color: rgba(204, 204, 204, .25);
+  background: rgba(24, 28, 34, .35) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+body.dark .entry-content ul ul,
+body.dark .entry-content ol ol,
+body.dark .entry-content li > ul,
+body.dark .entry-content li > ol {
+  border: 0 !important;
+  background: transparent !important;
 }
 
 body.dark .entry-content blockquote,

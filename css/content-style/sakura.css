@@ -28,36 +28,57 @@
 
 .entry-content ul {
     list-style: disc;
-    border: 1px solid #E4E4E4;
-    padding: 15px 10px 30px 50px;
+    border: 1px solid rgba(204, 204, 204, .8);
+    background: rgba(255, 255, 255, var(--code-block-background-opacity, .5));
+    padding: 12px 20px 12px 2.7em;
     color: #616161;
-    margin-left: 0;
+    margin: 1.2em 0;
     border-radius: 10px
 }
 
 .entry-content ul ul {
     border: none;
-    padding: 15px 10px 15px 30px;
+    background: transparent;
+    padding: 2px 0 2px 1.25em;
+    margin: .3em 0 0;
 }
 
 .entry-content li>ul, .entry-content li>ol {
     border: none;
-    padding: 0 0 0 18px;
-    margin: 0;
+    background: transparent;
+    padding: 2px 0 2px 1.25em;
+    margin: .3em 0 0;
 }
 
 .entry-content ol {
     list-style: decimal;
-    border: 1px solid #E4E4E4;
-    padding: 15px 10px 30px 50px;
+    border: 1px solid rgba(204, 204, 204, .8);
+    background: rgba(255, 255, 255, var(--code-block-background-opacity, .5));
+    padding: 12px 20px 12px 2.7em;
     color: #616161;
-    margin-left: 0;
+    margin: 1.2em 0;
     border-radius: 10px
 }
 
 .entry-content ol li,
 .entry-content ul li {
-    padding: 15px 0 0 0;
+    padding: 6px 0;
+}
+
+.entry-content > ul > li:first-child,
+.entry-content > ol > li:first-child {
+    padding-top: 0;
+}
+
+.entry-content > ul > li:last-child,
+.entry-content > ol > li:last-child {
+    padding-bottom: 0;
+}
+
+.entry-content ul li::marker,
+.entry-content ol li::marker {
+    color: var(--theme-skin-matching);
+    font-weight: 600;
 }
 
 .entry-content {
