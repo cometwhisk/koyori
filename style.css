@@ -6,7 +6,7 @@ Theme URI: https://github.com/cometwhisk/koyori
 Author: Smallmaple
 Author URI: https://www.smallmaple.com/
 Description: A personal derivative theme based on Sakurairo, customized for Smallmaple.
-Version: 1.0.116
+Version: 1.0.117
 Tested up to: 6.8
 Requires at least: 6.0
 Requires PHP: 8.0
@@ -6575,10 +6575,9 @@ a.toc-link {
 
 .entry-content p a,
 .entry-content li a {
-  color: #00bfff;
   text-decoration: none;
   padding-bottom: 2px;
-  background-image: linear-gradient(#007fff, #007fff);
+  background-image: linear-gradient(currentColor, currentColor);
   background-position: 100% 100%;
   background-repeat: no-repeat;
   background-size: 0 2px;
@@ -6589,7 +6588,6 @@ a.toc-link {
 
 .entry-content p a:hover,
 .entry-content li a:hover {
-  color: #007fff;
   text-decoration: none;
   background-position: 0% 100%;
   background-size: 100% 2px;
