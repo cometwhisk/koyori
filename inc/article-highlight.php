@@ -193,11 +193,11 @@ class ColorAnalyzer {
         // 转换回 RGB
         list($final_r, $final_g, $final_b) = self::hslToRgb($h, $s, $l);
 
-        // 计算平均 alpha，并转换为 0~255 范围（GD 中 alpha 范围 0 不透明～127 全透明）
+        // 计算平均 alpha，并转换为 0~1 CSS alpha（GD 中 alpha 范围 0 不透明～127 全透明）
         $avg_alpha = round($total_alpha / $pixel_count);
-        $alpha_converted = round((127 - $avg_alpha) * 255 / 127);
+        $alpha = round((127 - $avg_alpha) / 127, 3);
 
-        return "rgba($final_r, $final_g, $final_b, $alpha_converted)";
+        return "rgba($final_r, $final_g, $final_b, $alpha)";
     }
 }
 
@@ -267,6 +267,33 @@ add_action('save_post', function ($post_id) {
     ]);
 });
 
+function koyori_normalize_theme_color($color) {
+    if (!is_string($color)) {
+        return 'false';
+    }
+
+    $color = trim($color);
+    if ($color === '' || $color === 'false') {
+        return $color;
+    }
+
+    // Older cached meta stores the GD alpha as 0-255. CSS rgba() expects 0-1.
+    if (preg_match('/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*([0-9.]+))?\s*\)$/i', $color, $matches)) {
+        $r = min(255, max(0, (int) $matches[1]));
+        $g = min(255, max(0, (int) $matches[2]));
+        $b = min(255, max(0, (int) $matches[3]));
+        $alpha = isset($matches[4]) ? (float) $matches[4] : 1.0;
+        if ($alpha > 1) {
+            $alpha /= 255;
+        }
+        $alpha = min(1.0, max(0.0, $alpha));
+
+        return sprintf('rgba(%d, %d, %d, %.3F)', $r, $g, $b, $alpha);
+    }
+
+    return $color;
+}
+
 function get_post_theme_color($post_id) {
     // 读取已存储的 meta 数据
     $meta = get_post_meta($post_id, 'post_theme_color_meta', true);
@@ -274,7 +301,7 @@ function get_post_theme_color($post_id) {
 
     // 已有
     if (!empty($meta['theme_color'])) {
-        return $meta['theme_color'];
+        return koyori_normalize_theme_color($meta['theme_color']);
     }
 
     // 没有则获取
@@ -292,6 +319,7 @@ function get_post_theme_color($post_id) {
     if ($theme_color === false) {
         $theme_color = 'false';
     }
+    $theme_color = koyori_normalize_theme_color($theme_color);
 
     // 更新结果
     update_post_meta($post_id, 'post_theme_color_meta', [
