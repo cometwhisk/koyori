@@ -168,7 +168,8 @@ body.dark .entry-content ol {
 
 body.dark .entry-content a {
   color: var(--article-theme-highlight, var(--theme-skin-matching)) !important;
-  text-decoration-color: var(--article-theme-highlight, var(--theme-skin-matching));
+  color: color-mix(in srgb, var(--article-theme-highlight, var(--theme-skin-matching)) 50%, #ffffff 50%) !important;
+  text-decoration-color: currentColor;
 }
 
 body.dark .entry-content a:hover {
