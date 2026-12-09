@@ -167,17 +167,13 @@ body.dark .entry-content ol {
 }
 
 body.dark .entry-content a {
-  color: var(--dark-text-primary);
+  color: var(--article-theme-highlight, var(--theme-skin-matching)) !important;
+  text-decoration-color: var(--article-theme-highlight, var(--theme-skin-matching));
 }
 
-body.dark .entry-content p a,
-body.dark .entry-content li a {
-  color: var(--theme-skin-dark) !important;
-}
-
-body.dark .entry-content p a:hover,
-body.dark .entry-content li a:hover {
-  color: var(--theme-skin-matching) !important;
+body.dark .entry-content a:hover {
+  color: color-mix(in srgb, var(--article-theme-highlight, var(--theme-skin-matching)) 30%, #ffffff 70%) !important;
+  text-decoration-color: currentColor;
 }
 
 body.dark .entry-content > ul,
