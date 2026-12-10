@@ -13,6 +13,8 @@ if (iro_opt('theme_skin')) { ?>
     --style_menu_radius:<?=iro_opt('style_menu_radius', ''); ?>px;
     --inline_code_background_color:<?=iro_opt('inline_code_background_color');?>;
     --theme-skin-dark:  <?=iro_opt('theme_skin_dark'); ?>;
+    /* 全站统一使用主题匹配色，不再使用文章封面提取色 */
+    --article-theme-highlight: var(--theme-skin-matching) !important;
     --global-font-weight:<?=iro_opt('global_font_weight');?>;
     --theme-dm-background_transparency:<?=iro_opt('theme_darkmode_background_transparency')?>;
     --code-block-background-opacity:<?=iro_opt('code_block_background_opacity', '0.5'); ?>;
@@ -392,8 +394,8 @@ border-radius: <?=iro_opt('avatar_radius'); ?>px;
         height: 10px; /* 你可以自由调整线条粗细 */
         border-radius: 10px; /* 这里就是你心心念念的圆角！ */
         
-        /* 核心魔法：继承原版的动态主题色，并实现 50% 半透明 */
-        background-color: color-mix(in srgb, var(--article-theme-highlight, var(--theme-skin-matching)) 50%, transparent);
+        /* 全站统一主题匹配色，50% 半透明 */
+        background-color: color-mix(in srgb, var(--theme-skin-matching, var(--theme-skin)) 50%, transparent);
         
         /* 初始状态：宽度为0，准备执行动画 */
         width: 0;
