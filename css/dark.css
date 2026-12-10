@@ -178,7 +178,6 @@ body.dark .entry-content p a:hover,
 body.dark .entry-content li a:hover {
   color: var(--article-theme-highlight, var(--theme-skin-matching)) !important;
   text-decoration-color: currentColor;
-  filter: brightness(1.18);
 }
 
 body.dark .entry-content > ul,
