@@ -171,8 +171,6 @@ body.dark .entry-content p a,
 body.dark .entry-content li a {
   color: var(--article-theme-highlight, var(--theme-skin-matching)) !important;
   text-decoration-color: currentColor;
-  -webkit-text-stroke: 0.25px rgba(255, 255, 255, 0.25);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 body.dark .entry-content a:hover,
@@ -180,8 +178,6 @@ body.dark .entry-content p a:hover,
 body.dark .entry-content li a:hover {
   color: var(--article-theme-highlight, var(--theme-skin-matching)) !important;
   text-decoration-color: currentColor;
-  -webkit-text-stroke: 0.25px rgba(255, 255, 255, 0.25);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 body.dark .entry-content > ul,
